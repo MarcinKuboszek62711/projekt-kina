@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+title Płatność za bilet – wzorzec Strategy
+skinparam classAttributeIconSize 0
+
+class Platnosc {
+  -metoda: IMetodaPlatnosci
+  +Platnosc(metoda: IMetodaPlatnosci)
+  +WykonajPlatnosc(kwota: decimal): bool
+}
+
+interface IMetodaPlatnosci {
+  +Zaplac(kwota: decimal): bool
+}
+
+class PlatnoscKarta {
+  -limitTransakcji: decimal
+  +PlatnoscKarta(limitTransakcji: decimal)
+  +Zaplac(kwota: decimal): bool
+}
+
+class PlatnoscBlik {
+  -potwierdzonoWAplikacji: bool
+  +PlatnoscBlik(potwierdzonoWAplikacji: bool)
+  +Zaplac(kwota: decimal): bool
+}
+
+class PlatnoscPrzelewem {
+  -zaksiegowanaKwota: decimal
+  +PlatnoscPrzelewem(zaksiegowanaKwota: decimal)
+  +Zaplac(kwota: decimal): bool
+}
+
+Platnosc --> "1" IMetodaPlatnosci
+IMetodaPlatnosci <|.. PlatnoscKarta
+IMetodaPlatnosci <|.. PlatnoscBlik
+IMetodaPlatnosci <|.. PlatnoscPrzelewem
+@enduml

@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Platnosci/Platnosci.csproj" />
+  <Project Path="Repertuar/Repertuar.csproj" />
   <Project Path="Kino.Tests/Kino.Tests.csproj" />
 </Solution>

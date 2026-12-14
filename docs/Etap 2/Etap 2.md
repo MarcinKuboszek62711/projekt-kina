@@ -2,7 +2,7 @@
 
 ## 1. Wybrany wzorzec
 
-W projekcie zastosowany zostanie wzorzec projektowy Strategy.
+W projekcie zastosowano wzorzec projektowy Strategy.
 
 Wzorzec Strategy pozwala zdefiniować rodzinę algorytmów lub sposobów realizacji określonej operacji, umieścić je w osobnych klasach oraz umożliwić ich wymienne stosowanie.
 
@@ -22,15 +22,15 @@ Takie rozwiązanie powodowałoby, że dodanie kolejnej metody płatności wymaga
 
 ## 3. Zastosowanie wzorca Strategy
 
-Wzorzec Strategy pozwoli wydzielić każdą metodę płatności do osobnej klasy implementującej wspólny interfejs.
+Wzorzec Strategy pozwala wydzielić każdą metodę płatności do osobnej klasy implementującej wspólny interfejs.
 
-W systemie zostanie utworzony wspólny interfejs odpowiedzialny za realizację płatności, a następnie osobne strategie dla poszczególnych metod płatności:
+W demonstratorze C# każda metoda płatności implementuje interfejs `IMetodaPlatnosci` z metodą `bool Zaplac(decimal kwota)`. W przykładzie każda strategia symuluje jeden warunek potwierdzenia zakupu.
 
-- CardPaymentStrategy – płatność kartą,
-- BlikPaymentStrategy – płatność BLIK,
-- TransferPaymentStrategy – płatność przelewem.
+- `PlatnoscKarta` porównuje kwotę z limitem pojedynczej transakcji.
+- `PlatnoscBlik` sprawdza potwierdzenie w aplikacji.
+- `PlatnoscPrzelewem` porównuje kwotę zakupu z zaksięgowaną wpłatą.
 
-Klasa odpowiedzialna za obsługę zakupu biletu będzie korzystać ze wspólnego interfejsu, dzięki czemu nie będzie musiała znać szczegółów implementacji konkretnej metody płatności.
+Klasa `Platnosc` dostaje wybraną metodę w konstruktorze. Jej metoda `WykonajPlatnosc` przekazuje kwotę do `Zaplac` i zwraca wynik.
 
 ## 4. Dlaczego wybrano ten wzorzec
 
@@ -47,10 +47,10 @@ Zastosowanie wzorca zwiększa również czytelność i możliwość rozbudowy ko
 
 ## 5. Zakres zastosowania w projekcie
 
-Wzorzec Strategy zostanie zastosowany w module obsługi płatności podczas zakupu biletu.
+Wzorzec dotyczy kroku płatności podczas zakupu biletu. Demo w C# pozwala sprawdzić ten krok niezależnie od planowanego backendu w Spring Boot.
 
-Schemat działania będzie wyglądał następująco:
+Wywołanie w demonstratorze:
 
-Zakup biletu → PaymentService → wybrana strategia płatności
+`Program.cs` → `Platnosc.WykonajPlatnosc(kwota)` → `IMetodaPlatnosci.Zaplac(kwota)`
 
-W zależności od wybranej przez klienta metody system wykorzysta odpowiednią implementację strategii.
+Dla biletu za 28,50 zł płatność BLIK bez potwierdzenia zwraca `false`, a po potwierdzeniu zwraca `true`. Wyniki wyświetla `Program.cs`.

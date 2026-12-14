@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Utworzenie seansu" id="model">
+    <mxGraphModel grid="1" page="0" background="#ffffff" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Diagram aktywności UML – Utworzenie seansu" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;text;strokeColor=none;fillColor=none;fontSize=23;fontStyle=1;">
+          <mxGeometry x="30" y="10" width="960" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="prac" value="Pracownik kina" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;swimlane;collapsible=0;startSize=40;fillColor=#edf3f6;swimlaneFillColor=#ffffff;fontSize=18;fontStyle=1;">
+          <mxGeometry x="22" y="74" width="470" height="790" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" value="System kina" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;swimlane;collapsible=0;startSize=40;fillColor=#edf3f6;swimlaneFillColor=#ffffff;fontSize=18;fontStyle=1;">
+          <mxGeometry x="492" y="74" width="510" height="790" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;ellipse;fillColor=#243b49;">
+          <mxGeometry x="245" y="136" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="nowy" value="Wybiera „Dodaj seans”" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="130" y="187" width="250" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="wybor" value="Wybiera film, salę i godzinę" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="130" y="285" width="250" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="merge" value="" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rhombus;fillColor=#e8eff3;">
+          <mxGeometry x="242" y="385" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="zatw" value="Zatwierdza dane" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="130" y="453" width="250" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="sprawdz" value="Wyznacza koniec seansu&lt;br&gt;i sprawdza zajętość sali" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="610" y="453" width="278" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="decyzja" value="Sala wolna przez&lt;br&gt;cały seans?" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rhombus;fillColor=#f2f6f8;">
+          <mxGeometry x="658" y="549" width="182" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="blad" value="Informuje o konflikcie" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="552" y="285" width="222" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="zmiana" value="Zmienia salę lub termin" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="302" y="357" width="175" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="zapis" value="Zapisuje seans w repertuarze" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="610" y="677" width="278" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="potw" value="Pokazuje potwierdzenie" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;rounded=1;arcSize=20;fillColor=#f1f6f7;">
+          <mxGeometry x="610" y="760" width="278" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#172c3c;strokeColor=#405969;strokeWidth=1.5;shape=endState;fillColor=#243b49;">
+          <mxGeometry x="241" y="775" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="start-nowy" source="start" target="nowy" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nowy-wybor" source="nowy" target="wybor" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wybor-merge" source="wybor" target="merge" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="merge-zatw" source="merge" target="zatw" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zatw-sprawdz" source="zatw" target="sprawdz" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sprawdz-decyzja" source="sprawdz" target="decyzja" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zapis-potw" source="zapis" target="potw" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="potw-end" source="potw" target="end" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tak" source="decyzja" target="zapis" value="[tak]" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nie" source="decyzja" target="blad" value="[nie]" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="944" y="591" />
+              <mxPoint x="944" y="312" />
+            </Array>
+            <mxPoint x="22" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="popraw" source="blad" target="zmiana" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="znow" source="zmiana" target="merge" value="" edge="1" parent="1" style="html=1;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#1c3644;labelBackgroundColor=#ffffff;strokeColor=#4b606c;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0;exitY=0.85;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

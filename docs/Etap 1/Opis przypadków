@@ -10,16 +10,16 @@ Klient chce kupić bilet na wybrany seans i otrzymać potwierdzenie zakupu.
 
 Warunki wstępne
 - Klient ma dostęp do systemu.
-- Wybrany film i seans istnieją.
+- Film ma już opublikowany seans w repertuarze.
 
 Przebieg główny
-1. Klient wybiera film.
+1. Klient wybiera film z repertuaru.
 2. Klient wybiera interesujący go seans.
 3. System wyświetla dostępne miejsca.
 4. Klient wybiera miejsce.
 5. System sprawdza dostępność wybranego miejsca.
 6. System tymczasowo blokuje wybrane miejsce.
-7. Klient wybiera sposób płatności.
+7. System pokazuje cenę biletu. Klient wybiera sposób płatności.
 8. System przekazuje dane płatności do systemu płatności.
 9. System płatności przetwarza płatność.
 10. System otrzymuje informację o poprawnym wykonaniu płatności.
@@ -41,7 +41,7 @@ A2 – Płatność nie powiodła się
 1. System płatności odrzuca transakcję.
 2. System informuje klienta o nieudanej płatności.
 3. Klient wybiera ponowienie płatności albo anulowanie zakupu.
-4. Po wybraniu ponowienia przebieg wraca do kroku 7.
+4. Po wybraniu ponowienia system ponownie wysyła żądanie płatności wybraną metodą za to samo miejsce i kwotę (krok 8).
 5. Po anulowaniu system zwalnia blokadę miejsca i wyświetla informację o anulowaniu. Proces kończy się bez zakupu biletu.
 
 Warunki końcowe po udanym zakupie
@@ -68,10 +68,10 @@ Przebieg główny
 3. Pracownik wybiera film.
 4. Pracownik wybiera salę.
 5. Pracownik określa datę i godzinę rozpoczęcia seansu.
-6. Pracownik zatwierdza dane.
+6. Pracownik zatwierdza dane. System wyznacza koniec seansu na podstawie czasu trwania filmu.
 7. System sprawdza, czy sala jest wolna przez cały czas trwania planowanego seansu.
 8. System zapisuje nowy seans.
-9. System wyświetla potwierdzenie utworzenia seansu.
+9. System pokazuje pracownikowi potwierdzenie. Opublikowany seans jest odtąd dostępny w repertuarze.
 
 Przebieg alternatywny
 

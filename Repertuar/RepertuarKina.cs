@@ -22,13 +22,9 @@ public sealed class RepertuarKina
 
         lock (blokada)
         {
-            foreach (var zapisany in seanse)
+            if (seanse.Any(seans.KolidujeZ))
             {
-                if (zapisany.Sala == seans.Sala &&
-                    zapisany.Poczatek < seans.Koniec && seans.Poczatek < zapisany.Koniec)
-                {
-                    return false;
-                }
+                return false;
             }
 
             seanse.Add(seans);

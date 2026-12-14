@@ -18,4 +18,9 @@ public sealed class Seans
         Poczatek = poczatek;
         Koniec = poczatek.AddMinutes(czasTrwaniaMin);
     }
+
+    internal bool KolidujeZ(Seans inny)
+    {
+        return Sala == inny.Sala && Poczatek < inny.Koniec && inny.Poczatek < Koniec;
+    }
 }

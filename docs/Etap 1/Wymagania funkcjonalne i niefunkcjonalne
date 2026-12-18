@@ -13,18 +13,57 @@ US-11	Jako klient chcę anulować rezerwację, aby zrezygnować z wcześniej zar
 US-12	Jako klient chcę korzystać z programu lojalnościowego, aby otrzymywać dodatkowe korzyści.	Could
 
 Kryteria akceptacji
-Każdy User Story powinien mieć kilka konkretnych kryteriów. Przykładowo dla US-05:
-US-05 — Zakup biletu online
-Jako klient chcę kupić bilet online, aby nie musieć kupować go w kasie.
 
-Kryteria akceptacji:
-    • klient może wybrać film i seans,
-    • klient może wybrać dostępne miejsce,
-    • system pokazuje cenę biletu,
-    • klient może rozpocząć płatność,
-    • po udanej płatności bilet zostaje zapisany w systemie,
-    • zajęte miejsce nie może zostać sprzedane ponownie,
-    • klient otrzymuje potwierdzenie zakupu.
+US-01 — Repertuar
+    • Dla wybranego dnia lista zawiera filmy z opublikowanym seansem tego dnia.
+    • Dzień bez seansów daje pustą listę i komunikat o braku seansów.
+
+US-02 — Seanse filmu
+    • Po wybraniu filmu klient widzi datę, godzinę i salę każdego dostępnego seansu tego filmu.
+    • Seanse innego filmu i seanse zakończone nie pojawiają się w wynikach.
+
+US-03 — Wybór miejsca
+    • Na planie wybranego seansu klient rozróżnia miejsca wolne i niedostępne.
+    • Po wybraniu wolnego miejsca klient widzi jego rząd i numer. Jeśli inna osoba zdążyła je zająć, system odświeża plan i pozwala wybrać inne miejsce.
+
+US-04 — Rezerwacja
+    • Rezerwacja wolnego miejsca otrzymuje numer i wskazuje seans, rząd oraz numer miejsca.
+    • Po zapisaniu aktywnej rezerwacji druga osoba nie może zarezerwować ani kupić tego miejsca na ten sam seans.
+
+US-05 — Zakup online
+    • Przed zapłatą klient widzi wybrany seans, miejsce i pełną cenę biletu oraz wybiera metodę płatności.
+    • Po potwierdzeniu płatności system zapisuje jeden bilet, oznacza miejsce jako sprzedane i pokazuje numer biletu.
+    • Po odmowie płatności bilet nie zostaje wystawiony. Po anulowaniu próby system zwalnia blokadę miejsca.
+
+US-06 — Odmowa płatności
+    • Po odmowie klient widzi komunikat i dwie możliwości: ponowić próbę lub anulować zakup.
+    • Ponowienie dotyczy tego samego seansu, miejsca i kwoty. Udana ponowna próba kończy się wystawieniem jednego biletu.
+
+US-07 — Potwierdzenie
+    • Po zakupie klient dostaje e-mail z numerem biletu, filmem, godziną seansu i miejscem. Po rezerwacji dostaje numer rezerwacji z tymi samymi danymi seansu.
+    • Po anulowaniu nieopłaconego zakupu klient nie dostaje potwierdzenia sprzedaży.
+
+US-08 — Filmy
+    • Pracownik zapisuje film po podaniu tytułu i dodatniego czasu trwania. Brak tytułu lub czas równy zero powoduje odrzucenie zapisu.
+    • Zmiana tytułu jest widoczna po ponownym otwarciu tego samego filmu, bez tworzenia drugiego wpisu.
+
+US-09 — Seanse
+    • Pracownik wybiera istniejący film, salę i godzinę. Po zapisie seans pojawia się w repertuarze dokładnie raz.
+    • Przy dodawaniu i edycji seansu system odrzuca termin nakładający się choćby częściowo na inny seans w tej samej sali. Dotychczasowy repertuar pozostaje wtedy bez zmian.
+    • Ten sam termin w dwóch różnych salach jest dozwolony.
+
+US-10 — Sale i miejsca
+    • Po zapisaniu sali z dwoma rzędami po pięć miejsc nowy seans w tej sali ma dziesięć miejsc.
+    • Próba zapisania dwóch miejsc o tym samym rzędzie i numerze w jednej sali kończy się komunikatem o błędzie.
+
+US-11 — Anulowanie rezerwacji
+    • Po anulowaniu aktywna rezerwacja klienta zmienia stan na anulowaną, a miejsce staje się dostępne na dany seans. Klient otrzymuje potwierdzenie anulowania z numerem rezerwacji.
+    • Druga próba anulowania tej samej rezerwacji nie zmienia dostępności miejsca ani późniejszej rezerwacji innej osoby.
+
+US-12 — Program lojalnościowy
+    • Dla uczestnika programu zakup opłaconego biletu zwiększa liczbę zakupów na jego koncie o jeden.
+    • Odrzucona płatność oraz ponowne potwierdzenie tego samego zakupu nie zwiększają licznika.
+    • Po osiągnięciu ustalonego w programie progu klient widzi przypisaną do niego korzyść.
 
 MoSCoW
     • Must — funkcje konieczne do działania systemu: US-01–US-06, US-08, US-09
@@ -33,18 +72,45 @@ MoSCoW
     • Won't — funkcje świadomie wyłączone z projektu, np. aplikacja mobilna czy rozbudowany system rekomendacji filmów.
 
 Wymagania niefunkcjonalne
-Jak system ma działać, a nie co ma robić:
 
-WN-01	System powinien odpowiadać na standardowe żądania użytkownika w czasie nie dłuższym niż 2 sekundy.
-WN-02	System powinien wymagać uwierzytelnienia dla kont pracowników i administratorów.
-WN-03	Komunikacja użytkownika z systemem powinna być zabezpieczona za pomocą HTTPS.
-WN-04	System powinien być dostępny poza okresami zaplanowanych prac serwisowych.
-WN-05	Interfejs powinien być czytelny i możliwy do obsługi bez specjalistycznej wiedzy.
-WN-06	System powinien umożliwiać dalszą rozbudowę wraz ze wzrostem liczby użytkowników.
-WN-07	System powinien zabezpieczać przed jednoczesną sprzedażą tego samego miejsca kilku klientom.
-WN-08	Dane systemu powinny być regularnie tworzone w kopii zapasowej.
-WN-09	Operacje administracyjne oraz błędy systemu powinny być rejestrowane.
-WN-10	Aplikacja powinna działać w aktualnych popularnych przeglądarkach internetowych.
+Poniższe wartości są proponowanymi warunkami odbioru aplikacji kina. Opisują też sposób pomiaru.
 
+WN-01 — Czas odpowiedzi
+Warunek: Dla zapytań o repertuar i wolne miejsca 95% odpowiedzi trwa najwyżej 2 s.
+Sprawdzenie: Na bazie z 1000 seansów uruchomić 50 jednoczesnych użytkowników przez 5 minut. Liczyć czas od wysłania żądania do otrzymania całej odpowiedzi, osobno dla obu operacji.
 
+WN-02 — Dostęp do panelu
+Warunek: Operacje pracownicze i administracyjne wymagają zalogowania i odpowiedniej roli.
+Sprawdzenie: Wywołać utworzenie seansu jako gość, klient i pracownik. Tylko ostatnia próba może zapisać seans. Analogicznie sprawdzić zarządzanie uprawnieniami dla roli administratora.
 
+WN-03 — Szyfrowanie połączeń
+Warunek: Panel i publiczne API są dostępne przez HTTPS. Połączenie HTTP nie umożliwia przesłania danych zakupu.
+Sprawdzenie: Wejście na stronę przez HTTP przekierowuje do HTTPS. Żądanie zakupu wysłane do API po HTTP nie tworzy biletu.
+
+WN-04 — Dostępność
+Warunek: Miesięczna dostępność repertuaru wynosi co najmniej 99,5% poza zapowiedzianymi oknami serwisowymi.
+Sprawdzenie: Co minutę pobierać repertuar. Podzielić liczbę prawidłowych odpowiedzi przez liczbę zaplanowanych prób poza oknami serwisowymi. Przekroczenie limitu 5 s liczyć jako nieudaną próbę.
+
+WN-05 — Użyteczność
+Warunek: Co najmniej 4 z 5 osób korzystających z systemu po raz pierwszy kupują wskazany bilet w ciągu 3 minut bez podpowiedzi.
+Sprawdzenie: Dać każdej osobie ten sam film i termin oraz symulowaną płatność. Mierzyć czas od otwarcia repertuaru do wyświetlenia numeru biletu.
+
+WN-06 — Wzrost obciążenia
+Warunek: Po podwojeniu ruchu z 50 do 100 jednoczesnych użytkowników można dołożyć drugą instancję backendu i utrzymać próg czasu odpowiedzi z WN-01 bez zmiany kodu.
+Sprawdzenie: Powtórzyć test WN-01 z dwiema instancjami korzystającymi ze wspólnej bazy i ruchem rozłożonym pomiędzy nimi.
+
+WN-07 — Jedno miejsce, jeden bilet
+Warunek: Dla pary seans–miejsce może istnieć najwyżej jeden sprzedany bilet.
+Sprawdzenie: Wysłać jednocześnie dwie próby zakupu tego samego wolnego miejsca na jeden seans. W bazie ma być jeden bilet, a drugi klient ma otrzymać informację, że miejsce jest niedostępne.
+
+WN-08 — Kopie zapasowe
+Warunek: Odstęp między udanymi kopiami bazy wynosi najwyżej 24 godziny. Raz w miesiącu wykonuje się próbę odtworzenia.
+Sprawdzenie: Sprawdzić daty kopii. Odtworzyć wybraną kopię w osobnej bazie i odczytać znany seans i bilet zapisane przed wykonaniem kopii.
+
+WN-09 — Rejestrowanie zdarzeń
+Warunek: Każda zmiana seansu przez pracownika, zmiana uprawnień przez administratora oraz błąd serwera pozostawiają wpis z czasem, operacją i wynikiem.
+Sprawdzenie: Wykonać po jednej operacji każdego typu. Odnaleźć wszystkie trzy wpisy. W dwóch wpisach dotyczących zmian sprawdzić identyfikator osoby wykonującej operację.
+
+WN-10 — Przeglądarki
+Warunek: W dniu odbioru zakup biletu działa w najnowszym stabilnym wydaniu Chrome, Firefox i Safari.
+Sprawdzenie: Zapisać numery testowanych wersji. W każdej przejść od repertuaru do potwierdzenia zakupu testowego. Warunek odbioru: trzy zakończone zakupy na osobnych miejscach.

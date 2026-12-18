@@ -1,46 +1,22 @@
-Stos technologiczny i uzasadnienie
-Do realizacji systemu obsługi kina wybrano technologie pozwalające na utworzenie aplikacji internetowej składającej się z warstwy frontendowej, backendowej oraz bazy danych.
+Stos technologiczny i uzasadnienie wyboru
+
+System obsługi kina ma jeden backend z modułami użytkowników, filmów, seansów, rezerwacji, biletów i płatności. Pracownik publikuje seans w repertuarze, a klient może później kupić na niego bilet. Są to osobne operacje. Łączy je identyfikator seansu.
 
 Frontend — React
-React zostanie wykorzystany do stworzenia interfejsu użytkownika. Umożliwia podział aplikacji na niezależne komponenty oraz wygodne tworzenie widoków takich jak repertuar, lista seansów, wybór miejsc czy formularz zakupu biletu.
-Uzasadnienie: React jest odpowiedni do tworzenia dynamicznych aplikacji internetowych i pozwala na czytelne oddzielenie interfejsu użytkownika od logiki backendu.
+Mapa sali zmienia się w trakcie zakupu. Po wybraniu miejsca interfejs pokazuje rząd, numer i cenę. Jeśli w tym czasie ktoś zajmie fotel, widok aktualizuje plan sali i pozwala wybrać inne miejsce bez rozpoczynania zakupu od początku. React pozwala obsłużyć te zmiany w komponencie planu sali. Ostateczną dostępność sprawdza backend, bo obraz na ekranie klienta może się zdezaktualizować.
 
-Backend — Java + Spring Boot
-Java wraz z frameworkiem Spring Boot zostanie wykorzystana do implementacji logiki biznesowej systemu. Backend będzie odpowiadał między innymi za obsługę użytkowników, filmów, seansów, miejsc, rezerwacji oraz zakupów.
-Uzasadnienie: Spring Boot ułatwia tworzenie aplikacji serwerowych oraz REST API, a Java pozwala na uporządkowaną implementację większej liczby funkcjonalności.
+Backend — Java i Spring Boot
+Backend udostępnia klientom repertuar i zakup biletu, a pracownikom zarządzanie seansami. Spring Security pozwala sprawdzać rolę również przy bezpośrednim wywołaniu API. Ukrycie przycisku w interfejsie nie wystarczyłoby do ochrony operacji pracownika. Moduły działają w jednej aplikacji: zapis biletu i aktualizację miejsca można dzięki temu wykonać w jednej transakcji bazodanowej.
 
 Baza danych — PostgreSQL
-PostgreSQL będzie wykorzystywany do przechowywania danych systemu, takich jak użytkownicy, filmy, seanse, sale, miejsca, rezerwacje oraz bilety.
-Uzasadnienie: Relacyjna baza danych dobrze odpowiada strukturze systemu, w którym występują liczne zależności pomiędzy danymi. PostgreSQL zapewnia mechanizmy pozwalające zachować spójność danych.
+Numer fotela jest stały w obrębie sali, lecz dostępność zależy od seansu. Sprzedaż miejsca A7 na godzinę 16:00 nie może blokować tego samego fotela na 19:00. Stan miejsca identyfikuje więc para (seans, miejsce). Przy zakładaniu blokady system atomowo zmienia stan z wolnego na zablokowany dla danej próby zakupu. Jeżeli dwie osoby klikną równocześnie, tylko jedna zmiana się powiedzie.
+Na czas odpowiedzi operatora płatności blokada jest zapisana w bazie, a transakcja bazodanowa jest już zakończona. Po potwierdzeniu płatności backend w krótkiej transakcji sprawdza właściciela blokady, zapisuje bilet i zmienia stan na sprzedany. Ograniczenie unikalności pary (seans, miejsce) wśród sprzedanych biletów chroni również przed podwójnym zapisem. Po odmowie klient może ponowić próbę, a po anulowaniu system zwalnia jego blokadę.
 
-REST API
-Frontend będzie komunikował się z backendem za pomocą REST API.
-Uzasadnienie: Rozdzielenie frontendu i backendu ułatwia rozwój systemu oraz pozwala niezależnie rozwijać warstwę prezentacji i logikę biznesową.
+Komunikacja — REST API, operator płatności i e-mail
+Frontend pobiera repertuar i plan sali przez API. Przy konflikcie o miejsce backend może zwrócić HTTP 409, dzięki czemu frontend wie, kiedy odświeżyć plan. Kontakty z operatorem płatności i usługą pocztową obsługuje backend. Potwierdzenie płatności od operatora uruchamia zapis biletu, a zlecenie wysłania e-maila następuje po tym zapisie. Ponowienie wysyłki wiadomości nie może utworzyć kolejnego biletu.
 
-Git i GitHub
-Git zostanie wykorzystany do kontroli wersji, a GitHub do przechowywania kodu projektu i organizacji pracy zespołu.
-Zmiany w kodzie będą wprowadzane poprzez osobne branche i Pull Requesty. Każdy Pull Request powinien zostać przejrzany i zaakceptowany przez innego członka zespołu przed scaleniem z główną gałęzią.
-Uzasadnienie: Takie rozwiązanie pozwala kontrolować zmiany w projekcie, umożliwia przegląd kodu przez członków zespołu i ułatwia pracę równoległą.
+Zakres demonstratora C#
+Architektura powyżej dotyczy planowanej aplikacji internetowej. W etapie 2 osobny projekt konsolowy w C# pokazuje wyłącznie logikę wyboru metody płatności. Dane transakcji są przykładowe. Program można uruchomić bez frontendu, bazy i połączenia z operatorem płatności.
 
-Docker
-Docker może zostać wykorzystany do uruchamiania aplikacji i bazy danych w spójnym środowisku.
-
-Podsumowanie stosu technologicznego:
-Frontend - React
-Backend - Java + Spring Boot
-API - REST
-Baza danych - PostgreSQL
-Kontrola wersji - Git
-Repozytorium - GitHub
-Konteneryzacja - Docker
-Diagramy - PlantUML/draw.io
-
-
-
-
-
-
-
-
-
-Uzasadnienie: Konteneryzacja ogranicza problemy związane z różnicami w konfiguracji komputerów członków zespołu i ułatwia uruchomienie projektu.
+Narzędzia zespołu
+Git i GitHub służą do pracy na gałęziach i przeglądu zmian przez inną osobę przed scaleniem. Jeśli po akceptacji zmienimy dokumentację lub kod, przy przeglądzie wskazujemy nowe zmiany. Docker może posłużyć do uruchomienia osobnej bazy do testów równoczesnego zakupu i odtwarzania kopii. Edytowalne diagramy przygotowujemy w draw.io i PlantUML, a pliki PNG służą do ich przeglądania.

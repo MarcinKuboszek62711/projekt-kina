@@ -13,3 +13,11 @@ Demo płatności kartą, BLIK-iem i przelewem uruchom z katalogu głównego proj
 ```sh
 dotnet run --project Platnosci
 ```
+
+## Etap 3 - testy i repertuar
+
+```sh
+dotnet test Kino.slnx
+```
+
+[Opis testów, cykl TDD i scenariusz do uruchomienia](docs/Etap%203/Etap%203.md) · [Dokumentacja API](docs/Etap%203/API.md)
